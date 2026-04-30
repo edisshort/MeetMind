@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    env_file: ./backend/.env
+    environment:
+      - PYTHON_SIDECAR_URL=http://ai-sidecar:8001
+      - REDIS_URL=redis://redis:6379
+      - MONGODB_URI=mongodb://mongo:27017/meetmind
+    depends_on:
+      - mongo
+      - redis
+      - ai-sidecar
+    volumes:
+      - ./audio-tmp:/app/audio-tmp
+    restart: unless-stopped
+
+  ai-sidecar:
+    build: ./ai-sidecar
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/meetmind
+      - AUDIO_TMP_DIR=/audio-tmp
+    volumes:
+      - ./audio-tmp:/audio-tmp
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

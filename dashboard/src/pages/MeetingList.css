@@ -1,0 +1,63 @@
+/* MeetingList.css */
+.meetings-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.meetings-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo-row { display: flex; align-items: center; gap: 10px; }
+.logo-mark { font-size: 24px; }
+.logo-row h1 { font-size: 20px; font-weight: 800; }
+.logo-row h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header-actions { display: flex; gap: 8px; }
+
+.meetings-main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+.page-title { margin-bottom: 24px; }
+.page-title h2 { font-size: 24px; font-weight: 700; }
+
+.skeleton-list { display: flex; flex-direction: column; gap: 12px; }
+.meeting-card-skeleton { height: 120px; }
+
+.empty-state {
+  text-align: center; padding: 64px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.empty-icon { font-size: 48px; }
+.empty-state h3 { font-size: 20px; font-weight: 700; }
+.empty-state p { color: var(--text-muted); max-width: 320px; }
+
+.meetings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.meeting-card {
+  cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.meeting-card:hover { transform: translateY(-2px); border-color: var(--border-accent); box-shadow: var(--shadow); }
+
+.meeting-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.meeting-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.meeting-id { letter-spacing: 0.5px; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+
+.meeting-meta { display: flex; flex-direction: column; gap: 4px; }
+.meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.meta-icon { font-size: 14px; }
+
+.meeting-card-footer {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.open-link { margin-left: auto; color: var(--accent); font-size: 13px; font-weight: 600; }
+.mono { font-family: monospace; }

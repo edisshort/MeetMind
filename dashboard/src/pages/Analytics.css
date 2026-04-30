@@ -1,0 +1,46 @@
+/* Analytics.css */
+.analytics-page { min-height: 100vh; background: var(--bg-primary); }
+
+.analytics-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 24px; background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+}
+.analytics-header h1 { font-size: 20px; font-weight: 700; }
+
+.analytics-main { max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+/* KPI */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi-card { text-align: center; display: flex; flex-direction: column; gap: 4px; padding: 24px; }
+.kpi-value { font-size: 36px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.kpi-hint { font-size: 11px; color: var(--warning); margin-top: 4px; }
+
+/* Charts grid */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-card { padding: 20px; }
+.chart-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+
+/* Speaker table */
+.speaker-table { width: 100%; border-collapse: collapse; }
+.speaker-table th {
+  text-align: left; font-size: 11px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.speaker-table td { padding: 10px 12px; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.speaker-dot-sm { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.bar-track { background: rgba(255,255,255,0.06); border-radius: 4px; height: 8px; width: 200px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+
+/* Topic bars */
+.topic-bars { display: flex; flex-direction: column; gap: 10px; }
+.topic-bar-row { display: flex; align-items: center; gap: 12px; }
+.topic-label { font-size: 13px; min-width: 120px; color: var(--text-secondary); }
+.topic-count { min-width: 30px; text-align: right; }
+
+@media (max-width: 768px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+}

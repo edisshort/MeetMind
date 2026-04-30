@@ -1,0 +1,61 @@
+/* Login.css */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 { width: 600px; height: 600px; background: #6c63ff; top: -200px; left: -200px; }
+.orb-2 { width: 500px; height: 500px; background: #4ecdc4; bottom: -150px; right: -150px; }
+.orb-3 { width: 400px; height: 400px; background: #ff6b9d; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.login-container {
+  position: relative; z-index: 1;
+  max-width: 480px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+
+.login-logo { text-align: center; }
+.logo-icon-large { font-size: 56px; margin-bottom: 12px; display: block; }
+.login-title {
+  font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px;
+}
+.login-title span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.login-subtitle { color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+
+.feature-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.pill {
+  padding: 6px 14px; background: var(--bg-glass); border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px; font-weight: 500; color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.login-form {
+  width: 100%;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.form-title {
+  font-size: 18px; font-weight: 700; text-align: center;
+  margin-bottom: 4px;
+}
+.field { display: flex; flex-direction: column; }
+
+.login-hint {
+  font-size: 12px; color: var(--text-muted); text-align: center;
+  line-height: 1.5;
+}
+.login-hint strong { color: var(--accent-teal); }

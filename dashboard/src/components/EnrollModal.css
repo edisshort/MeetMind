@@ -1,0 +1,86 @@
+/* EnrollModal.css */
+.enroll-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px); z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; animation: fadeIn 0.2s ease;
+}
+
+.enroll-modal {
+  background: var(--bg-card); border: 1px solid var(--border-accent);
+  border-radius: 18px; padding: 28px; width: 440px; max-width: 100%;
+  box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 20px;
+}
+
+.enroll-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.enroll-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 700;
+}
+.enroll-logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.enroll-close {
+  background: none; border: none; color: var(--text-muted);
+  font-size: 18px; cursor: pointer; padding: 4px; line-height: 1;
+  border-radius: 4px; transition: color 0.2s;
+}
+.enroll-close:hover { color: var(--text-primary); }
+
+/* Step indicators */
+.enroll-steps {
+  display: flex; align-items: center; gap: 8px;
+}
+.enroll-step-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bg-glass); border: 2px solid var(--border); transition: all 0.3s;
+  flex-shrink: 0;
+}
+.enroll-step-dot.active { background: var(--accent); border-color: var(--accent); }
+.enroll-step-line { flex: 1; height: 2px; background: var(--border); }
+
+/* Step content */
+.enroll-step { display: flex; flex-direction: column; gap: 14px; }
+.enroll-title { font-size: 18px; font-weight: 700; }
+.enroll-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.enroll-desc strong { color: var(--text-primary); }
+
+/* Waveform */
+.enroll-waveform {
+  width: 100%; height: 72px; background: #0d0d1a;
+  border-radius: 10px; border: 1px solid var(--border);
+}
+
+/* Countdown */
+.enroll-countdown {
+  font-size: 52px; font-weight: 800; text-align: center;
+  background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+/* Recording status */
+.recording-status {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px; background: rgba(255,68,68,0.08);
+  border: 1px solid rgba(255,68,68,0.2); border-radius: 10px;
+  font-size: 14px; color: var(--danger);
+}
+.rec-dot-anim {
+  width: 10px; height: 10px; background: var(--danger);
+  border-radius: 50%; animation: pulse 1s infinite; flex-shrink: 0;
+}
+
+/* Success */
+.enroll-success {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 16px; text-align: center;
+}
+.success-icon { font-size: 52px; animation: fadeIn 0.5s ease; }
+.enroll-success h3 { font-size: 18px; font-weight: 700; color: var(--success); }
+.enroll-success p { font-size: 14px; color: var(--text-secondary); }
+
+/* Privacy note */
+.enroll-privacy {
+  font-size: 11px; color: var(--text-muted); text-align: center;
+  padding-top: 8px; border-top: 1px solid var(--border);
+}

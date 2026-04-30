@@ -1,0 +1,12 @@
+fastapi==0.111.0
+uvicorn==0.29.0
+openai-whisper==20231117
+resemblyzer==0.1.1.dev0
+torch==2.2.2
+numpy==1.26.4
+scipy==1.13.0
+python-multipart==0.0.9
+soundfile==0.12.1
+librosa==0.10.2
+pymongo==4.7.2
+python-dotenv==1.0.1

@@ -1,0 +1,21 @@
+/* SpeakerBadge.css */
+.speaker-badge-wrap { display: inline-flex; }
+.speaker-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px;
+  font-weight: 600; white-space: nowrap; cursor: default;
+  transition: opacity 0.2s;
+}
+.speaker-badge:hover { opacity: 0.85; }
+.speaker-initials {
+  font-size: 10px; font-weight: 800; width: 18px; height: 18px;
+  border-radius: 50%; background: currentColor; opacity: 0.2;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; position: relative;
+}
+.speaker-initials::after {
+  content: attr(data-initials);
+  position: absolute; color: currentColor; opacity: 5;
+  font-size: 9px; font-weight: 800;
+}
+.speaker-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }

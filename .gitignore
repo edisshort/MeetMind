@@ -1,0 +1,45 @@
+# MeetMind AI — Root .gitignore
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment
+.env
+*.env.local
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Audio temp files
+audio-tmp/
+*.webm
+*.wav
+*.mp3
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Docker volumes
+mongo-data/
+
+# AI model cache (large files)
+# Whisper model auto-downloads to ~/.cache/whisper/

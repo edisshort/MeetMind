@@ -1,0 +1,60 @@
+/* TodoBoard.css */
+.todo-board { display: flex; flex-direction: column; gap: 16px; }
+.todo-create-form { display: flex; gap: 10px; }
+.todo-create-form .input { flex: 1; }
+
+.todo-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.todo-column { display: flex; flex-direction: column; gap: 12px; }
+.col-header { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.col-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.col-count {
+  background: var(--bg-glass); border: 1px solid var(--border);
+  border-radius: 20px; padding: 1px 8px; font-size: 12px; font-weight: 600;
+}
+.col-empty { text-align: center; padding: 24px; color: var(--text-muted); font-size: 13px; }
+.todo-list { display: flex; flex-direction: column; gap: 8px; }
+.todo-skeleton { height: 80px; }
+
+/* Todo Card */
+.todo-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px; transition: all 0.2s; animation: fadeIn 0.3s ease;
+}
+.todo-card:hover { border-color: var(--border-accent); }
+.todo-done { opacity: 0.6; }
+.todo-overdue { border-left: 3px solid var(--danger) !important; }
+
+.todo-card-main { display: flex; gap: 10px; align-items: flex-start; }
+.todo-checkbox { width: 16px; height: 16px; margin-top: 2px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0; }
+.todo-content { flex: 1; }
+
+.todo-task { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.todo-done .todo-task { text-decoration: line-through; color: var(--text-muted); }
+
+.todo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.todo-assignee { font-size: 12px; color: var(--text-secondary); }
+.todo-deadline { font-size: 12px; color: var(--accent-teal); }
+.todo-deadline.overdue { color: var(--danger); font-weight: 600; }
+
+.todo-source {
+  font-size: 11px; color: var(--text-muted); font-style: italic;
+  padding: 4px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;
+  border-left: 2px solid var(--border);
+}
+
+.todo-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+
+/* Confidence dots */
+.confidence-dot {
+  width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+}
+.confidence-dot.medium { background: var(--warning); }
+.confidence-dot.low { background: var(--danger); }
+
+/* Edit form */
+.todo-edit-form { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 640px) {
+  .todo-columns { grid-template-columns: 1fr; }
+}

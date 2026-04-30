@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MeetMind AI</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🧠</div>
+        <span class="logo-text">MeetMind <span class="logo-ai">AI</span></span>
+      </div>
+      <div class="status-badge" id="status-badge">Idle</div>
+    </header>
+
+    <div id="not-meet-view" class="view hidden">
+      <div class="not-meet">
+        <div class="not-meet-icon">📹</div>
+        <p>Open a Google Meet to start recording</p>
+        <a href="https://meet.google.com" target="_blank" class="btn btn-secondary btn-sm">Open Google Meet</a>
+      </div>
+    </div>
+
+    <div id="auth-view" class="view hidden">
+      <div class="section">
+        <label class="label">Your Name</label>
+        <input type="text" id="auth-name" class="input" placeholder="e.g. Niomi Vakani" />
+      </div>
+      <div class="meeting-id-display">
+        <span class="label">Meeting ID</span>
+        <span class="meeting-id" id="auth-meet-id">—</span>
+      </div>
+      <button class="btn btn-primary" id="auth-btn">Join Meeting</button>
+      <p class="hint">First person to join becomes organiser</p>
+    </div>
+
+    <div id="main-view" class="view hidden">
+      <div class="meeting-info">
+        <div class="info-row">
+          <span class="label">Meeting ID</span>
+          <span class="value mono" id="display-meet-id">—</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Role</span>
+          <span class="value role-pill" id="display-role">—</span>
+        </div>
+      </div>
+
+      <div class="recording-card" id="recording-card">
+        <div class="rec-row">
+          <div class="rec-indicator" id="rec-indicator"></div>
+          <span id="rec-status-text">Ready to record</span>
+        </div>
+        <div class="rec-stats" id="rec-stats" style="display:none;">
+          <div class="stat">
+            <span class="stat-val" id="stat-time">0:00</span>
+            <span class="stat-label">Duration</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val" id="stat-chunks">0</span>
+            <span class="stat-label">Chunks</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val" id="stat-speakers">0</span>
+            <span class="stat-label">Speakers</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-record" id="record-btn">
+        <span id="record-btn-icon">⏺</span>
+        <span id="record-btn-text">Start Recording</span>
+      </button>
+
+      <div class="nudge" id="unknown-nudge" style="display:none;">
+        ⚠ <strong>Unknown speaker detected</strong> — ask them to enroll
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Live caption overlay</span>
+        <label class="toggle">
+          <input type="checkbox" id="overlay-toggle" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Speakers</div>
+        <div id="speaker-list" class="speaker-list"></div>
+      </div>
+
+      <a class="btn btn-secondary" id="dashboard-link" href="#" target="_blank">📊 Open Dashboard</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

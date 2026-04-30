@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "MeetMind AI",
+  "version": "1.0.0",
+  "description": "AI-powered meeting intelligence: real-time transcription, speaker identification, summaries, and todos — all inside Google Meet.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "scripting",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "http://localhost:3001/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay/overlay.html", "overlay/overlay.js", "icons/*"],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}
