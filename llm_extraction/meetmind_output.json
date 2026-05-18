@@ -1,0 +1,82 @@
+{
+  "summary": "The team discussed finalizing the backend APIs and reviewing frontend progress. Nishika is handling the frontend, and Monark is working on the authentication user routes. The team decided to use MongoDB as the database and aims to freeze all features by May 10th for a demo by the end of the month. Senjana will connect the frontend to the backend by Saturday, and Monark will complete the analysis point by Friday evening.",
+  "topics_discussed": [
+    "backend APIs",
+    "frontend progress",
+    "database selection",
+    "demo deadline"
+  ],
+  "key_decisions": [
+    {
+      "decision": "Use MongoDB as the database",
+      "decided_by": "Team"
+    },
+    {
+      "decision": "Freeze all features by May 10th",
+      "decided_by": "Team"
+    },
+    {
+      "decision": "Aim for demo by May 15th",
+      "decided_by": "Team"
+    }
+  ],
+  "action_items": [
+    {
+      "task": "Connect frontend to backend",
+      "assignee": "Senjana",
+      "deadline_text": "by Saturday",
+      "deadline_iso": "2026-05-03",
+      "priority": "high"
+    },
+    {
+      "task": "Complete analysis point",
+      "assignee": "Monark",
+      "deadline_text": "by Friday evening",
+      "deadline_iso": "2026-05-09",
+      "priority": "high"
+    },
+    {
+      "task": "Review UI once integration is done",
+      "assignee": "Speaker_1",
+      "deadline_text": "after integration is done",
+      "deadline_iso": null,
+      "priority": "medium"
+    }
+  ],
+  "sentiment_per_speaker": [
+    {
+      "speaker": "Speaker_1",
+      "sentiment": "neutral",
+      "score": 0.5
+    },
+    {
+      "speaker": "Monark",
+      "sentiment": "positive",
+      "score": 0.8
+    },
+    {
+      "speaker": "Nishika",
+      "sentiment": "neutral",
+      "score": 0.5
+    },
+    {
+      "speaker": "Senjana",
+      "sentiment": "positive",
+      "score": 0.8
+    }
+  ],
+  "contradictions": [
+    {
+      "topic": "database selection",
+      "statement_1": "PostgreSQL might be better for structure queries - Speaker_1",
+      "statement_2": "Let's take MongoDB - Nishika",
+      "resolved": true,
+      "resolution": "Team agreed to use MongoDB"
+    }
+  ],
+  "metadata": {
+    "total_speakers": 4,
+    "meeting_date": "2026-05-02",
+    "model_used": "llama-3.3-70b-versatile"
+  }
+}

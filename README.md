@@ -1,314 +1,209 @@
-# 🧠 MeetMind AI
+# MeetMind AI
 
-> **Production-ready Chrome Extension + Web Dashboard + AI Pipeline**
-> Real-time meeting intelligence: transcription, speaker ID, AI summaries, smart todos, and analytics — all tied to your Google Meet room.
+> AI-powered meeting intelligence for Google Meet — real-time transcription, speaker identification, automatic action item extraction, and a structured meeting report.
+
+Built by Nishika Bhosale, Sanjana Shimpi, Harsh Solanki, Monarch Vakani  
+TY Computer Engineering · Shah and Anchor Kutchhi Engineering College · AY 2025–26
 
 ---
 
-## 🏗 Architecture Overview
+## What it does
+
+MeetMind AI sits inside Google Meet and turns spoken conversation into structured, actionable output:
+
+- Captures meeting audio via Chrome's `tabCapture` API
+- Identifies who is speaking using voice biometric enrollment (Resemblyzer)
+- Transcribes speech with timestamps using OpenAI Whisper
+- Extracts summaries, decisions, action items, deadlines, and sentiment using Groq's LLaMA 3
+- Detects contradictions — when a decision made early gets reversed later
+- Presents results in a role-gated dashboard (organiser vs participant)
+
+---
+
+## Architecture
 
 ```
 Chrome Extension (MV3)
-       │  tab audio chunks (WebM/Opus, 30s)
+       │  audio chunks (WebM, 30s)
        ▼
-Node.js Backend  ◄──── WebSocket (live captions) ────► React Dashboard
+Node.js + Express Backend  ◄── WebSocket (live captions) ──► React Dashboard
        │
-       ├── BullMQ Queue ──► Python AI Sidecar (FastAPI)
-       │                        ├── Whisper (transcription)
+       ├── BullMQ Queue ──► Python FastAPI AI Sidecar
+       │                        ├── Whisper  (transcription)
        │                        └── Resemblyzer (speaker ID)
        │
-       ├── Groq LLM (summary, todos, sentiment, contradictions)
-       └── MongoDB Atlas (data store)
+       ├── Groq LLaMA 3.3  (summary, action items, sentiment, contradictions)
+       └── MongoDB Atlas   (persistent storage)
 ```
 
 ---
 
-## 📋 Prerequisites
+## Implementation Status
 
-| Tool | Version | Notes |
-|------|---------|-------|
-| Node.js | ≥ 20 | Backend + Dashboard |
-| Python | ≥ 3.11 | AI Sidecar |
-| Redis | ≥ 7 | BullMQ job queue |
-| MongoDB | ≥ 7 | or MongoDB Atlas |
-| Docker + Compose | latest | Optional, for full-stack |
-| Chrome | ≥ 120 | For the extension |
+| Stage | Module | Status |
+|-------|--------|--------|
+| 3 | Whisper transcription (local, faster-whisper) | ✅ Built |
+| 5 | LLM info extraction — Groq LLaMA 3.3 | ✅ Built |
+| 6 | Deadline parsing + contradiction detection | ✅ Built |
+| — | HTML report generator | ✅ Built |
+| 1 | Chrome extension + voice enrollment | Planned |
+| 2 | Node.js backend + BullMQ queue | Planned |
+| 4 | WebSocket live captions | Planned |
+| 7 | MongoDB storage | Planned |
+| 8 | React dashboard | Planned |
+
+The `llm_extraction/` folder contains a fully working standalone demo pipeline that runs without any browser, Node.js, or database setup.
 
 ---
 
-## 🚀 Setup — Step by Step
+## Quickstart — Standalone Demo Pipeline
 
-### 1. Clone & Navigate
+The fastest way to see MeetMind AI in action. All you need is Python and a free Groq API key.
 
+**1. Install dependencies**
 ```bash
-git clone https://github.com/yourorg/meetmind.git
-cd meetmind
-```
-
----
-
-### 2. Backend Setup
-
-```bash
-cd backend
-cp .env.example .env
-# Edit .env — fill in MONGODB_URI and GROQ_API_KEY
-npm install
-npm run dev       # starts on http://localhost:3001
-```
-
-**Required `.env` values:**
-```env
-MONGODB_URI=mongodb://localhost:27017/meetmind
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx   # get from console.groq.com
-JWT_SECRET=any-long-random-string
-REDIS_URL=redis://localhost:6379
-```
-
----
-
-### 3. Python AI Sidecar Setup
-
-```bash
-cd ai-sidecar
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# macOS/Linux
-source venv/bin/activate
-
+cd llm_extraction
 pip install -r requirements.txt
-
-# Whisper model will auto-download on first run (~1.5 GB for medium)
-uvicorn main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
-> ⚠ First startup downloads `whisper-medium` model (~1.5 GB). Subsequent starts are fast.
+**2. Get a free Groq API key**
 
----
+Go to [console.groq.com](https://console.groq.com), sign up, and create an API key.
 
-### 4. Dashboard Setup
-
+**3. Add your key**
 ```bash
-cd dashboard
-npm install
-npm run dev       # starts on http://localhost:5173
+cp .env.example .env
+# Open .env and replace the placeholder with your key
 ```
 
----
-
-### 5. Redis & MongoDB
-
-**Option A — Docker (easiest):**
+**4. Run the pipeline**
 ```bash
-docker run -d -p 6379:6379 redis:7-alpine
-docker run -d -p 27017:27017 mongo:7
+# Full pipeline: audio file → transcript → AI analysis → HTML report
+python pipeline.py --audio your_meeting.mp3
+
+# Or run on the built-in sample transcript
+python meetmind_extractor.py
+
+# Or generate a report from existing output
+python generate_report.py
 ```
 
-**Option B — Local install:**
-- [Redis](https://redis.io/docs/getting-started/) · [MongoDB](https://www.mongodb.com/docs/manual/installation/)
+**Outputs:**
+- `transcript.txt` — speaker-labelled transcript
+- `meetmind_output.json` — structured AI insights
+- `meetmind_report.html` — opens automatically in your browser
 
 ---
 
-### 6. Load the Chrome Extension
-
-1. Open Chrome and go to `chrome://extensions`
-2. Enable **Developer mode** (toggle top-right)
-3. Click **Load unpacked**
-4. Select the `meetmind/extension/` folder
-5. Pin the MeetMind AI extension to your toolbar
-
----
-
-## 🐳 Full-Stack with Docker Compose
-
-```bash
-# From project root:
-cp backend/.env.example backend/.env
-# Edit backend/.env with your GROQ_API_KEY and JWT_SECRET
-
-docker-compose up --build
-```
-
-| Service | URL |
-|---------|-----|
-| Backend API | http://localhost:3001 |
-| Dashboard | http://localhost:5173 |
-| AI Sidecar | http://localhost:8001 |
-| MongoDB | localhost:27017 |
-| Redis | localhost:6379 |
-
----
-
-## 🔄 End-to-End Flow
+## Project Structure
 
 ```
-1. Open Google Meet → meetmind popup detects the room ID
-2. Click "Join Meeting" in popup → POST /api/auth/session → get JWT + role
-3. EnrollModal appears → speak 10s → POST /api/speakers/enroll → voice embedding stored
-4. Click "Start Recording" → tabCapture → MediaRecorder (30s chunks)
-5. Each chunk → POST /api/audio/chunk → BullMQ queue
-6. Queue job → Python /diarise → Whisper + Resemblyzer → Segments saved
-7. Segments → WebSocket broadcast → Live captions overlay in Meet
-8. Click "Stop Recording" → POST /api/audio/finalise → finalise job
-9. Finalise → Groq summary + todos + deadlines + contradictions
-10. Dashboard shows: Transcript · Summary · Todos · Analytics
-11. Organiser edits, then clicks "Publish" → Participants see results
-```
-
----
-
-## 🌟 Unicorn Features
-
-| # | Feature | Location |
-|---|---------|----------|
-| 1 | **Smart Auto-Deadline Extraction** | `deadlineParser.js` + Groq fallback |
-| 2 | **Recurring Meeting Diff Engine** | `audioQueue.js` → `generateRecurringDiff` |
-| 3 | **Talk-Time Fairness Score (Gini)** | `analytics.js` + `TalkTimePie.jsx` |
-| 4 | **Contradiction Detector** | `detectContradictions` → `SummaryPanel.jsx` |
-| 5 | **Live Caption Overlay** | WebSocket → `content.js` overlay |
-| 6 | **One-Click Google Calendar Push** | `buildCalendarUrl` → `TodoBoard.jsx` |
-| 7 | **Slack + Notion Export** | `notificationService.js` + `/api/export` |
-| 8 | **Word Cloud + Topic Heatmap** | `WordCloud.jsx` + `Analytics.jsx` |
-| 9 | **Speaker Emotion Badges** | Sentiment → emoji in `TranscriptViewer.jsx` |
-| 10 | **Unknown Speaker Nudge** | Resemblyzer < 0.82 → popup + transcript highlight |
-
----
-
-## 📡 API Reference
-
-| Method | Endpoint | Auth | Role | Description |
-|--------|----------|------|------|-------------|
-| POST | `/api/auth/session` | — | any | Create session, get JWT + role |
-| POST | `/api/speakers/enroll` | JWT | any | Enroll voice sample |
-| GET | `/api/speakers/:meetId` | JWT | any | List speakers |
-| POST | `/api/audio/chunk` | JWT | any | Upload audio chunk |
-| POST | `/api/audio/finalise` | JWT | any | Trigger AI processing |
-| GET | `/api/meetings/:meetId` | JWT | any | Get meeting metadata |
-| GET | `/api/transcripts/:meetId` | JWT | any | Get all segments |
-| PATCH | `/api/transcripts/segment/:id` | JWT | organiser | Reassign speaker |
-| GET | `/api/summaries/:meetId` | JWT | any | Get AI summary |
-| PATCH | `/api/summaries/:meetId` | JWT | organiser | Edit summary |
-| POST | `/api/summaries/:meetId/publish` | JWT | organiser | Publish to participants |
-| GET | `/api/todos/:meetId` | JWT | any | Get todos (filtered by role) |
-| POST | `/api/todos/:meetId` | JWT | organiser | Create manual todo |
-| PATCH | `/api/todos/:todoId` | JWT | any | Update todo |
-| DELETE | `/api/todos/:todoId` | JWT | organiser | Delete todo |
-| GET | `/api/analytics/:meetId` | JWT | any | Get analytics |
-| POST | `/api/export/:meetId` | JWT | organiser | Export (pdf/slack/notion) |
-| WS | `/ws?token=&meetingId=` | JWT | any | Live captions + status |
-
----
-
-## 🐍 Python Sidecar API
-
-| Method | Endpoint | Input | Output |
-|--------|----------|-------|--------|
-| POST | `/transcribe` | audio file | `{ segments: [{text, start, end, words[]}] }` |
-| POST | `/embed` | audio file | `{ embedding: float[256] }` |
-| POST | `/identify` | `{embedding, meeting_id}` | `{speakerId, speakerName, similarity}` |
-| POST | `/diarise` | audio file + meeting_id | `[{speakerName, text, start, end}]` |
-
----
-
-## 🗂 Project Structure
-
-```
-meetmind/
-├── extension/          Chrome MV3 extension
+MeetMind_AI/
+│
+├── llm_extraction/                 Standalone demo pipeline (fully working)
+│   ├── pipeline.py                 Runs Stage 3 + 5 + report in one command
+│   ├── whisper_transcriber.py      Local Whisper transcription (faster-whisper)
+│   ├── meetmind_extractor.py       Groq LLM — summary, actions, sentiment, contradictions
+│   ├── generate_report.py          Generates meetmind_report.html
+│   ├── .env.example                API key template (copy to .env)
+│   └── requirements.txt
+│
+├── extension/                      Chrome MV3 extension (planned)
 │   ├── manifest.json
-│   ├── background.js   Service worker, tab capture, WebSocket
-│   ├── content.js      Meet page injection, enroll modal, overlay
-│   └── popup/          Extension popup UI
+│   ├── background.js
+│   └── content.js
 │
-├── backend/            Node.js + Express API
-│   ├── server.js       HTTP + WebSocket server
-│   ├── routes/         7 route modules
-│   ├── models/         5 Mongoose models
-│   ├── services/       Groq, Whisper, Voice, DeadlineParser, Notifications
-│   ├── queue/          BullMQ audio processing pipeline
-│   └── middleware/     JWT auth, role check
+├── backend/                        Node.js + Express API (planned)
+│   ├── routes/
+│   ├── models/
+│   ├── services/
+│   └── queue/
 │
-├── ai-sidecar/         Python FastAPI
-│   ├── main.py         4 endpoints
+├── ai-sidecar/                     Python FastAPI microservice (planned)
+│   ├── main.py
 │   ├── whisper_service.py
 │   └── voice_service.py
 │
-├── dashboard/          React + Vite
+├── dashboard/                      React frontend (planned)
 │   └── src/
-│       ├── pages/      Login, MeetingList, MeetingDetail, Analytics
-│       ├── components/ 8 components including charts
-│       ├── hooks/      useMeeting, useWebSocket, useRole
-│       └── api/        client.js
 │
-└── docker-compose.yml
+├── .gitignore
+├── docker-compose.yml
+└── README.md
 ```
 
 ---
 
-## 🔑 Getting Your Groq API Key
+## What the LLM extractor outputs
 
-1. Go to [console.groq.com](https://console.groq.com)
-2. Sign up / log in
-3. Create an API key
-4. Paste it into `backend/.env` as `GROQ_API_KEY=gsk_...`
+Given a speaker-labelled transcript, the extractor returns:
 
-The free tier supports ~14,400 requests/day — more than enough for development.
-
----
-
-## 🚢 Production Deployment
-
-### Backend → Railway
-```bash
-railway login
-railway init
-railway up   # deploys backend
+```json
+{
+  "summary": "...",
+  "topics_discussed": ["backend APIs", "database selection"],
+  "key_decisions": [
+    { "decision": "Use MongoDB", "decided_by": "Team" }
+  ],
+  "action_items": [
+    {
+      "task": "Connect frontend to backend",
+      "assignee": "Sanjana",
+      "deadline_text": "by Saturday",
+      "deadline_iso": "2026-05-03",
+      "priority": "high"
+    }
+  ],
+  "sentiment_per_speaker": [
+    { "speaker": "Nishika", "sentiment": "positive", "score": 0.8 }
+  ],
+  "contradictions": [
+    {
+      "topic": "database selection",
+      "statement_1": "PostgreSQL might be better — Harsh",
+      "statement_2": "Let's stick with MongoDB — Nishika",
+      "resolved": true,
+      "resolution": "Team agreed to keep MongoDB for the prototype"
+    }
+  ]
+}
 ```
-Set env vars in Railway dashboard.
 
-### Frontend → Vercel
-```bash
-cd dashboard
-vercel --prod
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Browser extension | Chrome Manifest V3 |
+| Backend | Node.js, Express, BullMQ, Redis |
+| AI pipeline | Python, FastAPI, faster-whisper, Resemblyzer |
+| LLM | Groq API — LLaMA 3.3 70B |
+| Database | MongoDB Atlas |
+| Dashboard | React, Vite, Chart.js |
+
+---
+
+## Environment Variables
+
+Copy `llm_extraction/.env.example` to `llm_extraction/.env` and fill in:
+
+```env
+GROQ_API_KEY=your_key_here
 ```
-Set `VITE_API_URL` to your Railway backend URL.
 
-### Database → MongoDB Atlas
-Use your Atlas connection string as `MONGODB_URI`.
+Never commit your `.env` file. It is already listed in `.gitignore`.
 
 ---
 
-## 📸 Screenshots
+## References
 
-> _Coming soon — run the project and take screenshots of:_
-> - Extension popup in action on a Google Meet call
-> - Dashboard — Transcript tab with speaker color-coded segments
-> - Dashboard — Summary with contradiction alerts
-> - Dashboard — Kanban Todo Board
-> - Analytics page — Talk Time Pie + Sentiment Timeline
-
----
-
-## 🛠 Troubleshooting
-
-| Issue | Fix |
-|-------|-----|
-| Extension won't load | Check manifest.json for syntax errors; ensure service_worker path is correct |
-| `chrome.tabCapture` fails | Make sure you're on a `meet.google.com/*` tab and clicked Start in popup |
-| Whisper download slow | First run only — model is ~1.5 GB; subsequent starts are instant |
-| Redis connection refused | Start Redis: `docker run -d -p 6379:6379 redis:7-alpine` |
-| Unknown speaker | Run voice enrollment via the EnrollModal before recording |
-| Groq rate limit | Increase `delay` between batches or upgrade to paid plan |
+- Radford et al., *Robust Speech Recognition via Large-Scale Weak Supervision*, OpenAI, 2022
+- Wan-Duo Kurt Ma et al., *Resemblyzer: A Speaker Encoder Trained for Speaker Verification*, 2021
+- Meta AI Research, *Llama 3: Open Foundation and Fine-Tuned Chat Models*, 2024
+- Groq API Documentation — https://console.groq.com/docs
+- chrono-node — https://github.com/wanasit/chrono
 
 ---
 
-## 📄 License
-
-MIT — build, modify, deploy freely.
-
----
-
-*Built with ❤ by MeetMind AI — powered by Groq, Whisper, and Resemblyzer*
+*Guided by Prof. Shilpa Kalantri · Department of Computer Engineering*
