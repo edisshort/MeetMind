@@ -2,7 +2,6 @@
 
 > AI-powered meeting intelligence for Google Meet — real-time transcription, speaker identification, automatic action item extraction, and a structured meeting report.
 
-Built by Nishika Bhosale, Sanjana Shimpi, Harsh Solanki, Monarch Vakani  
 TY Computer Engineering · Shah and Anchor Kutchhi Engineering College · AY 2025–26
 
 ---
@@ -155,13 +154,13 @@ Given a speaker-labelled transcript, the extractor returns:
     }
   ],
   "sentiment_per_speaker": [
-    { "speaker": "Nishika", "sentiment": "positive", "score": 0.8 }
+    { "speaker": "Dev_1", "sentiment": "positive", "score": 0.8 }
   ],
   "contradictions": [
     {
       "topic": "database selection",
       "statement_1": "PostgreSQL might be better — Harsh",
-      "statement_2": "Let's stick with MongoDB — Nishika",
+      "statement_2": "Let's stick with MongoDB — Dev_1",
       "resolved": true,
       "resolution": "Team agreed to keep MongoDB for the prototype"
     }
@@ -207,3 +206,4 @@ Never commit your `.env` file. It is already listed in `.gitignore`.
 ---
 
 *Guided by Prof. Shilpa Kalantri · Department of Computer Engineering*
++

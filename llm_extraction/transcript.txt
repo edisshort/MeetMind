@@ -1,16 +1,8 @@
-[Speaker_1] so alright team let's get started today we need to finalize the backend apis and
-[Speaker_1] also review the frontend progress so the frontend side will be done by nishika
-[Speaker_1] the dashboard is working but the ap integration is still printing for backend
-[Speaker_1] the authentication user routes will be handled by monark I still need to finish
-[Speaker_1] the analysis point at okay monark can complete that by Friday so monark says
-[Speaker_1] yes I can have it done by Friday evening and Senjana says the ones that it
-[Speaker_1] is then I can connect the frontend to the backend that should take me around the
-[Speaker_1] day so I say great Senjana you can complete the integration by Saturday so
-[Speaker_1] she says yes Saturday works also we need to decide the database last time we said
-[Speaker_1] MongoDB but I but I think PostgreSQL might be better for structure queries so I
-[Speaker_1] say yes but we already started MongoDB right so monark says yes which you
-[Speaker_1] might now delay us so Nishika says okay fair point let's take MongoDB and now
-[Speaker_1] James it later agreed MongoDB is okay should we aim for demo to the man by the
-[Speaker_1] end of this month let's keep May 15th as the final day then we should freeze all
-[Speaker_1] our features by May 10 so I'll review the UI once the integration is done
-[Speaker_1] thank you
+[Harsh] Okay, Monarch, let's do a quick sprint check. Where are we with the bull and queue setup?
+[Unknown] I have started on it. The basic queue is working, but I haven't connected it to a Python sidebar yet.
+[Harsh] I think I can have it done by tomorrow.
+[Harsh] Good. On my end, the whisper transcription is working locally. I fixed the audio chunking issue we had last week.
+[Harsh] Nice. Should we use Redis locally or go with Redis Cloud for the demo?
+[Harsh] Let's use Redis locally for now. Keep it simple for the demo. We can migrate to Redis Cloud after Shilpa-ma'am has reviewed it.
+[Harsh] Okay, agreed. I will also write basic unit tests for the queue by Friday.
+[Harsh] Perfect. I'll make sure the full pipeline runs end to end before we meet, ma'am. Let's wrap up here.

@@ -40,21 +40,21 @@ MEETING_DATE = datetime.today().strftime("%Y-%m-%d")   # used as reference for d
 # ---------------------------------------------------------------------------
 
 SAMPLE_TRANSCRIPT = """
-[Nishika] Okay everyone, let's get started. Today's sprint review — we need to wrap up the Whisper integration.
+[Dev_1] Okay everyone, let's get started. Today's sprint review — we need to wrap up the Whisper integration.
 [Harsh] So the Whisper pipeline is about 80% done. The chunking logic works but we're getting some drift in long audio. I can fix that by next Monday.
-[Sanjana] I've finished the Resemblyzer enrollment modal UI. It's ready for review. Nishika, can you review it by tomorrow?
-[Nishika] Sure, I'll review Sanjana's PR by tomorrow end of day.
+[Sanjana] I've finished the Resemblyzer enrollment modal UI. It's ready for review. Dev_1, can you review it by tomorrow?
+[Dev_1] Sure, I'll review Sanjana's PR by tomorrow end of day.
 [Monarch] I haven't started the BullMQ queue setup yet. I was waiting on the Node backend schema. Is that ready?
 [Harsh] Yes the schema is finalized. I'll send you the docs by today EOD, Monarch.
 [Monarch] Great, in that case I can have BullMQ running by Wednesday.
-[Nishika] Perfect. Also — we agreed last week to use MongoDB Atlas free tier for now. Let's stick with that.
+[Dev_1] Perfect. Also — we agreed last week to use MongoDB Atlas free tier for now. Let's stick with that.
 [Harsh] Actually, I was thinking we should switch to PostgreSQL for relational queries.
-[Nishika] Wait, we literally just agreed on MongoDB. Let's not change the DB mid-sprint. We'll revisit after the prototype.
+[Dev_1] Wait, we literally just agreed on MongoDB. Let's not change the DB mid-sprint. We'll revisit after the prototype.
 [Harsh] Fair enough, MongoDB it is for now.
 [Sanjana] Should we demo to Prof. Kalantri by end of this month?
-[Nishika] Yes — let's set a demo deadline of April 30th. Everyone make sure your module is integrated by April 25th.
+[Dev_1] Yes — let's set a demo deadline of April 30th. Everyone make sure your module is integrated by April 25th.
 [Monarch] Got it. I'll also write unit tests for the queue by April 25th.
-[Nishika] Alright, I think that's everything. Thanks everyone.
+[Dev_1] Alright, I think that's everything. Thanks everyone.
 """
 
 # ---------------------------------------------------------------------------

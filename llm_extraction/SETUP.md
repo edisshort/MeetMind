@@ -68,7 +68,7 @@ python meetmind_extractor.py --api-key YOUR_KEY_HERE
 ## Transcript Format
 The script expects a plain text transcript with speaker labels like:
 ```
-[Nishika] Let's finalize the Whisper integration by Monday.
+[Dev_1] Let's finalize the Whisper integration by Monday.
 [Harsh] I'll have the chunking logic fixed by then.
 [Sanjana] Should I send the PR now?
 ```
@@ -97,12 +97,12 @@ The script expects a plain text transcript with speaker labels like:
     }
   ],
   "sentiment_per_speaker": [
-    { "speaker": "Nishika", "sentiment": "positive", "score": 0.8 }
+    { "speaker": "Dev_1", "sentiment": "positive", "score": 0.8 }
   ],
   "contradictions": [
     {
       "topic": "Database choice",
-      "statement_1": "Nishika: use MongoDB Atlas",
+      "statement_1": "Dev_1: use MongoDB Atlas",
       "statement_2": "Harsh: switch to PostgreSQL",
       "resolved": true,
       "resolution": "Team agreed to keep MongoDB for the prototype"

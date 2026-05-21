@@ -22,6 +22,16 @@ audio-tmp/
 *.webm
 *.wav
 *.mp3
+*.ogg
+
+# Voice biometric data (personal, don't commit)
+voice_profiles.json
+
+# Generated pipeline outputs (not source code)
+llm_extraction/meetmind_output.json
+llm_extraction/meetmind_report.html
+llm_extraction/transcript.txt
+llm_extraction/meeting.txt
 
 # Logs
 *.log

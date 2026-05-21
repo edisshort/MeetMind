@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meeting Report &mdash; May 02, 2026</title>
+<title>Meeting Report &mdash; May 21, 2026</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&display=swap');
 
@@ -327,11 +327,11 @@
     <div class="header-subtitle">
       <span>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="10" rx="1.5" stroke="#78716c" stroke-width="1.2"/><path d="M1 5.5h11" stroke="#78716c" stroke-width="1.2"/><path d="M4.5 1v2M8.5 1v2" stroke="#78716c" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Saturday, May 02, 2026
+        Thursday, May 21, 2026
       </span>
       <span>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="3" stroke="#78716c" stroke-width="1.2"/><path d="M1.5 11.5C1.5 9.3 3.8 7.5 6.5 7.5S11.5 9.3 11.5 11.5" stroke="#78716c" stroke-width="1.2" stroke-linecap="round"/></svg>
-        4 participants
+        2 participants
       </span>
       <span>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5v2M6.5 9.5v2M1.5 6.5h2M9.5 6.5h2" stroke="#78716c" stroke-width="1.2" stroke-linecap="round"/><circle cx="6.5" cy="6.5" r="2.5" stroke="#78716c" stroke-width="1.2"/></svg>
@@ -351,17 +351,17 @@
       </div>
       <span class="stat-sep"></span>
       <div class="stat-item">
-        <span class="stat-val">3</span>
+        <span class="stat-val">2</span>
         <span class="stat-key">decisions</span>
       </div>
       <span class="stat-sep"></span>
       <div class="stat-item">
-        <span class="stat-val">4</span>
+        <span class="stat-val">2</span>
         <span class="stat-key">speakers</span>
       </div>
       <span class="stat-sep"></span>
       <div class="stat-item">
-        <span class="stat-val">1</span>
+        <span class="stat-val">0</span>
         <span class="stat-key">contradictions</span>
       </div>
     </div>
@@ -372,12 +372,12 @@
 
   <section>
     <div class="section-label">Executive Summary</div>
-    <p class="summary-text">The team discussed finalizing the backend APIs and reviewing frontend progress. Nishika is handling the frontend, and Monark is working on the authentication user routes. The team decided to use MongoDB as the database and aims to freeze all features by May 10th for a demo by the end of the month. Senjana will connect the frontend to the backend by Saturday, and Monark will complete the analysis point by Friday evening.</p>
+    <p class="summary-text">The meeting was a sprint check for the Monarch project. The team discussed the progress on the bull and queue setup, whisper transcription, and Redis usage. The basic queue is working, but it needs to be connected to a Python sidebar. The team decided to use Redis locally for the demo and migrate to Redis Cloud later. Harsh will write basic unit tests for the queue by Friday and ensure the full pipeline runs end to end before the next meeting.</p>
   </section>
 
   <section>
     <div class="section-label">Topics Discussed</div>
-    <div class="topics-wrap"><span class="topic-pill">backend APIs</span><span class="topic-pill">frontend progress</span><span class="topic-pill">database selection</span><span class="topic-pill">demo deadline</span></div>
+    <div class="topics-wrap"><span class="topic-pill">bull and queue setup</span><span class="topic-pill">whisper transcription</span><span class="topic-pill">Redis usage</span></div>
   </section>
 
   <section>
@@ -387,22 +387,15 @@
         <div class="decision-row">
           <span class="check-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7L5.5 10L11.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="decision-body">
-            <span class="decision-text">Use MongoDB as the database</span>
-            <span class="decision-by">Team</span>
+            <span class="decision-text">Use Redis locally for the demo</span>
+            <span class="decision-by">Harsh</span>
           </div>
         </div>
         <div class="decision-row">
           <span class="check-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7L5.5 10L11.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="decision-body">
-            <span class="decision-text">Freeze all features by May 10th</span>
-            <span class="decision-by">Team</span>
-          </div>
-        </div>
-        <div class="decision-row">
-          <span class="check-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7L5.5 10L11.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="decision-body">
-            <span class="decision-text">Aim for demo by May 15th</span>
-            <span class="decision-by">Team</span>
+            <span class="decision-text">Migrate to Redis Cloud after review</span>
+            <span class="decision-by">Harsh</span>
           </div>
         </div>
     </div>
@@ -413,36 +406,36 @@
     <div class="task-grid">
       
         <div class="task-card">
-          <div class="task-priority-line" style="background:#b91c1c"></div>
-          <div class="task-inner">
-            <div class="task-title">Connect frontend to backend</div>
-            <div class="task-meta">
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Senjana</span>
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;2026-05-03</span>
-            </div>
-            <span class="priority-label" style="color:#b91c1c">high</span>
-          </div>
-        </div>
-        <div class="task-card">
-          <div class="task-priority-line" style="background:#b91c1c"></div>
-          <div class="task-inner">
-            <div class="task-title">Complete analysis point</div>
-            <div class="task-meta">
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Monark</span>
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;2026-05-09</span>
-            </div>
-            <span class="priority-label" style="color:#b91c1c">high</span>
-          </div>
-        </div>
-        <div class="task-card">
           <div class="task-priority-line" style="background:#92400e"></div>
           <div class="task-inner">
-            <div class="task-title">Review UI once integration is done</div>
+            <div class="task-title">Connect the basic queue to a Python sidebar</div>
             <div class="task-meta">
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Speaker_1</span>
-              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;after integration is done</span>
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Unknown</span>
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;not specified</span>
             </div>
             <span class="priority-label" style="color:#92400e">medium</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-priority-line" style="background:#b91c1c"></div>
+          <div class="task-inner">
+            <div class="task-title">Write basic unit tests for the queue</div>
+            <div class="task-meta">
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Harsh</span>
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;2026-05-23</span>
+            </div>
+            <span class="priority-label" style="color:#b91c1c">high</span>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="task-priority-line" style="background:#b91c1c"></div>
+          <div class="task-inner">
+            <div class="task-title">Ensure the full pipeline runs end to end</div>
+            <div class="task-meta">
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 10.5C1.5 8.567 3.567 7 6 7C8.433 7 10.5 8.567 10.5 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;Harsh</span>
+              <span class="task-meta-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>&nbsp;before next meeting</span>
+            </div>
+            <span class="priority-label" style="color:#b91c1c">high</span>
           </div>
         </div>
     </div>
@@ -453,17 +446,7 @@
     <div class="sentiment-list">
       
         <div class="sent-row">
-          <div class="sent-name">Speaker_1</div>
-          <div class="bar-track">
-            <div class="bar-fill" style="background:#6b7280" data-width="50"></div>
-          </div>
-          <div class="sent-right">
-            <span class="sent-label">neutral</span>
-            <span class="sent-score">50%</span>
-          </div>
-        </div>
-        <div class="sent-row">
-          <div class="sent-name">Monark</div>
+          <div class="sent-name">Harsh</div>
           <div class="bar-track">
             <div class="bar-fill" style="background:#2563eb" data-width="80"></div>
           </div>
@@ -473,57 +456,26 @@
           </div>
         </div>
         <div class="sent-row">
-          <div class="sent-name">Nishika</div>
+          <div class="sent-name">Unknown</div>
           <div class="bar-track">
             <div class="bar-fill" style="background:#6b7280" data-width="50"></div>
           </div>
           <div class="sent-right">
             <span class="sent-label">neutral</span>
             <span class="sent-score">50%</span>
-          </div>
-        </div>
-        <div class="sent-row">
-          <div class="sent-name">Senjana</div>
-          <div class="bar-track">
-            <div class="bar-fill" style="background:#2563eb" data-width="80"></div>
-          </div>
-          <div class="sent-right">
-            <span class="sent-label">positive</span>
-            <span class="sent-score">80%</span>
           </div>
         </div>
     </div>
   </section>
 
   
-        <section>
-          <div class="section-label">Contradictions &amp; Risks</div>
-          
-            <div class="contra-card">
-              <div class="contra-head">
-                <span class="contra-topic">Database Selection</span>
-                <span class="contra-status" style="color:#166534"><svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>&nbsp;Resolved</span>
-              </div>
-              <div class="contra-claims">
-                <div class="claim">
-                  <div class="claim-label">Statement A</div>
-                  <div class="claim-text">PostgreSQL might be better for structure queries - Speaker_1</div>
-                </div>
-                <div class="claim">
-                  <div class="claim-label">Statement B</div>
-                  <div class="claim-text">Let's take MongoDB - Nishika</div>
-                </div>
-              </div>
-              <div class='resolution'>Team agreed to use MongoDB</div>
-            </div>
-        </section>
 
 </main>
 
 <footer>
   <div class="footer-inner">
     <span class="footer-brand">MeetMind AI</span>
-    <span class="footer-meta">Generated May 18, 2026 &nbsp;&middot;&nbsp; Shah &amp; Anchor Kutchhi Engineering College</span>
+    <span class="footer-meta">Generated May 21, 2026 &nbsp;&middot;&nbsp; Shah &amp; Anchor Kutchhi Engineering College</span>
   </div>
 </footer>
 
